@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TR Labs — Building thoughtful tools for everyday life</title>
+  <meta name="description" content="TR Labs LLC is an independent mobile app studio building thoughtful tools for everyday life." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #0c1523;
+      --navy:   #1d3557;
+      --orange: #e07b39;
+      --red:    #c94040;
+      --green:  #4a7c45;
+      --cream:  #faf8f5;
+      --white:  #ffffff;
+      --gray:   #6b7280;
+      --border: #e5e1db;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(29, 53, 87, 0.22);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* ── HERO ── */
+    .hero-section {
+      background: var(--cream);
+      /* barely-perceptible warm breath in the upper right — from the Sated orange */
+      background-image: radial-gradient(ellipse at 78% 12%, rgba(224, 123, 57, 0.08) 0%, transparent 52%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 96px 32px 88px;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--orange);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .accent { color: var(--orange); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.1rem);
+      color: var(--gray);
+      line-height: 1.75;
+      max-width: 400px;
+      margin-bottom: 40px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 13px 26px;
+      border-radius: 10px;
+      transition: background 0.15s, transform 0.12s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: #152840;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(29, 53, 87, 0.22);
+    }
+
+    .hero-cta svg { transition: transform 0.15s; }
+    .hero-cta:hover svg { transform: translateX(3px); }
+
+    /* app preview card — right column of hero */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-preview-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 44px 36px 36px;
+      box-shadow:
+        0 2px 4px rgba(29, 53, 87, 0.04),
+        0 16px 48px rgba(29, 53, 87, 0.10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Sated's orange→red swoosh as the card's accent bar */
+    .app-preview-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 28px 28px 0 0;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+    }
+
+    .preview-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
+    .preview-name {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .preview-tagline {
+      font-size: 0.875rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    .preview-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: rgba(224, 123, 57, 0.1);
+      color: var(--orange);
+      border: 1px solid rgba(224, 123, 57, 0.28);
+    }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 96px 32px; }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 18px;
+    }
+
+    .kicker::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--orange);
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: var(--navy);
+    }
+
+    /* ── APPS ── */
+    .apps-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .apps-header { margin-bottom: 52px; }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .app-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+
+    .app-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .app-card.sated::before  { background: linear-gradient(90deg, var(--orange), var(--red)); }
+    .app-card.suspiro::before { background: linear-gradient(90deg, var(--navy), #3a6491); }
+
+    .app-card:hover {
+      box-shadow: 0 12px 40px rgba(29, 53, 87, 0.10);
+      transform: translateY(-3px);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .app-logo {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .app-logo-placeholder {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .app-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-soon { background: rgba(224,123,57,0.10); color: var(--orange); border: 1px solid rgba(224,123,57,0.28); }
+    .badge-dev  { background: rgba(74,124,69,0.09);  color: var(--green);  border: 1px solid rgba(74,124,69,0.24);  }
+
+    .app-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .app-tagline {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: var(--navy);
+      opacity: 0.58;
+    }
+
+    .app-desc {
+      font-size: 0.93rem;
+      color: var(--gray);
+      line-height: 1.72;
+    }
+
+    .app-store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      width: fit-content;
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .app-store-icon { width: 15px; height: 15px; fill: currentColor; }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--cream); }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-body {
+      margin-top: 28px;
+    }
+
+    .about-body p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.78;
+      margin-bottom: 20px;
+    }
+
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-body strong { color: var(--navy); font-weight: 600; }
+
+    .principles { display: flex; flex-direction: column; }
+
+    .principle {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .principle:first-child { border-top: 1px solid var(--border); }
+
+    .p-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      padding-top: 2px;
+      flex-shrink: 0;
+      width: 22px;
+    }
+
+    .p-content { display: flex; flex-direction: column; gap: 4px; }
+
+    .p-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .p-body {
+      font-size: 0.875rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .footer-right { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+    footer a { color: rgba(255,255,255,0.42); text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+    footer a:hover { color: var(--white); }
+    .footer-copy { font-size: 0.85rem; color: rgba(255,255,255,0.28); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 80px 24px 72px;
+      }
+
+      .hero-visual { justify-content: flex-start; }
+    }
+
+    @media (max-width: 720px) {
+      .about-layout { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 72px 24px; }
+      .app-card { padding: 32px 24px; }
+      .nav-inner { padding: 0 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="nav-dot"></span>
+        TR Labs
+      </a>
+      <a href="mailto:info@trlabs.app" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero-section">
+    <div class="hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-kicker">Independent App Studio</div>
+        <h1>
+          Building <span class="accent">thoughtful</span><br>
+          tools for<br>everyday life
+        </h1>
+        <p class="hero-sub">
+          We make software that fits how you live,
+          not the other way around.
+        </p>
+        <a href="#apps" class="hero-cta">
+          See our apps
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="app-preview-card">
+          <img src="sated-logo-new.png" alt="Sated app logo" class="preview-logo" />
+          <div class="preview-name">Sated</div>
+          <div class="preview-tagline">Meal planning, simplified.</div>
+          <span class="preview-badge">Coming Soon to App Store</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPS -->
+  <section class="apps-section" id="apps">
+    <div class="section-inner">
+      <div class="apps-header">
+        <div class="kicker">Our Apps</div>
+        <div class="section-heading">Made with care,<br>built to last</div>
+      </div>
+
+      <div class="apps-grid">
+
+        <!-- Sated -->
+        <div class="app-card sated">
+          <div class="app-card-top">
+            <img src="sated-logo-new.png" alt="Sated logo" class="app-logo" />
+            <span class="app-badge badge-soon">Coming Soon</span>
+          </div>
+          <div>
+            <div class="app-name">Sated</div>
+            <div class="app-tagline">Meal planning, simplified.</div>
+          </div>
+          <p class="app-desc">
+            Plan your week, organize recipes, and build your shopping list. All in one place.
+            Sated takes the stress out of deciding what&rsquo;s for dinner.
+          </p>
+          <a class="app-store-btn" aria-label="App Store — coming soon">
+            <svg class="app-store-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            App Store &mdash; Coming Soon
+          </a>
+        </div>
+
+        <!-- Suspiro -->
+        <div class="app-card suspiro">
+          <div class="app-card-top">
+            <div class="app-logo-placeholder" aria-hidden="true">✦</div>
+            <span class="app-badge badge-dev">In Development</span>
+          </div>
+          <div>
+            <div class="app-name">Suspiro</div>
+            <div class="app-tagline">A smarter way to journal.</div>
+          </div>
+          <p class="app-desc">
+            AI-powered prompts that meet you where you are. Suspiro helps you reflect
+            more deeply without the blank-page paralysis.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="section-inner">
+      <div class="about-layout">
+
+        <div class="about-left">
+          <div class="kicker">About Us</div>
+          <div class="section-heading">Two people,<br>one shared vision</div>
+          <div class="about-body">
+            <p>TR Labs is an independent app studio passionate about building tools that make everyday life simpler and more enjoyable.</p>
+            <p>We believe the best apps aren&rsquo;t the most feature-rich &mdash; they&rsquo;re the ones that solve the right problems with the right amount of simplicity. Every product we build starts with a real frustration and ends with something genuinely useful.</p>
+          </div>
+        </div>
+
+        <div class="principles">
+          <div class="principle">
+            <div class="p-num">01</div>
+            <div class="p-content">
+              <div class="p-title">Start with the problem</div>
+              <div class="p-body">We build because something genuinely needed to be better, not because we could.</div>
+            </div>
+          </div>
+          <div class="principle">
+            <div class="p-num">02</div>
+            <div class="p-content">
+              <div class="p-title">Simplicity is the work</div>
+              <div class="p-body">Removing friction takes more effort than adding features. We do the hard part so you don&rsquo;t have to.</div>
+            </div>
+          </div>
+          <div class="principle">
+            <div class="p-num">03</div>
+            <div class="p-content">
+              <div class="p-title">Built to feel right</div>
+              <div class="p-body">Good software should feel natural from the first tap. If it needs explaining, it needs rethinking.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="footer-dot"></span>
+        TR Labs LLC
+      </div>
+      <div class="footer-right">
+        <a href="mailto:info@trlabs.app">info@trlabs.app</a>
+        <span class="footer-copy">&copy; 2026 TR Labs LLC</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
