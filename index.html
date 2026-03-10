@@ -189,6 +189,8 @@
       max-width: 320px;
       width: 100%;
       position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
     }
 
     /* Sated's orange→red swoosh as the card's accent bar */
@@ -196,8 +198,8 @@
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
+      width: 100%;
       height: 3px;
-      border-radius: 28px 28px 0 0;
       background: linear-gradient(90deg, var(--orange), var(--red));
     }
 
@@ -294,13 +296,17 @@
       gap: 20px;
       position: relative;
       overflow: hidden;
+      transform: translateZ(0); /* forces compositing layer — fixes Safari overflow:hidden + border-radius clipping bug */
       transition: box-shadow 0.2s, transform 0.15s;
     }
 
     .app-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
       height: 3px;
     }
 
